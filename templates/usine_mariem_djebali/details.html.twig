@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} {{ title }} {% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<div class="example-wrapper">
+    <h1>{{ title }}</h1>
+    {% if usine is not null %}
+        <p><b>Nom : </b> {{ usine.nom }} </p>
+        <p><b>Nombre de Matériel : </b> {{ usine.nbMatriel }} </p>
+        <p><b>Date Production : </b> {{ usine.dateProduction|date('d/m/Y') }} </p>
+        <p><b>Statut : </b> {{ usine.statut ? 'Actif' : 'Inactif' }} </p>
+    <hr>
+    {% else %}
+        <p>Usine not found.</p>
+    {% endif %}
+    <a href="{{ path('app_usine_mariem_djebali_list') }}">Back to Usines List</a>
+</div>
+{% endblock %}
